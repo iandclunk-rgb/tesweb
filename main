@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Kreasindo Mandiri Utama - Konstruksi & Interior</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & BASIC STYLE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #0a0a0a;       /* Hitam Pekat */
+            --section-bg: #141414;     /* Hitam Abu-abu (untuk variasi) */
+            --text-color: #e0e0e0;     /* Putih Tulang */
+            --accent-color: #d4af37;   /* Warna Emas (Gold) */
+            --hover-color: #b59026;    /* Emas Gelap */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif; /* Font Serif untuk kesan Elegan */
+            color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- HEADER / NAVBAR --- */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1600607686527-6fb886090705?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--accent-color);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .section {
+            padding: 80px 50px;
+        }
+
+        .about {
+            background-color: var(--section-bg);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--accent-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--section-bg);
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .portfolio {
+            background-color: var(--section-bg);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            background-color: #333; /* Placeholder color */
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: 0.5s;
+        }
+
+        .portfolio-item:hover img {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* --- CONTACT & FOOTER --- */
+        .footer {
+            background-color: #000;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            color: #888;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-info div {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            header { padding: 20px; flex-direction: column; }
+            nav ul { margin-top: 20px; gap: 15px; font-size: 0.9rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+	
+        <div class="logo">Kreasindo Mandiri Utama</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang Kami</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#portfolio">Proyek</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+		
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Membangun Visi<br><span style="color:var(--accent-color)">Mewujudkan Estetika</span></h1>
+        <p>Mitra terpercaya Anda dalam Konstruksi Bangunan dan Desain Interior Profesional.</p>
+        <a href="#contact" class="btn">Hubungi Kami</a>
+    </section>
+
+    <section id="about" class="about section">
+        <h2 class="section-title">Tentang Kami</h2>
+        <div class="about-content">
+            <p><strong>CV Kreasindo Mandiri Utama</strong> adalah perusahaan yang bergerak di bidang konstruksi umum dan desain interior. Kami berkomitmen untuk memberikan hasil terbaik dengan memadukan kekuatan struktur dan keindahan visual.</p>
+            <br>
+            <p>Dengan pengalaman bertahun-tahun, tim profesional kami siap mewujudkan hunian, kantor, maupun ruang komersial impian Anda dengan standar kualitas tinggi dan ketepatan waktu.</p>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <div style="text-align:center;">
+            <h2 class="section-title">Layanan Kami</h2>
+        </div>
+        <div class="services-container">
+            <div class="service-card">
+                <h3>Konstruksi Bangunan</h3>
+                <p>Pembangunan struktur dari awal hingga akhir, mulai dari rumah tinggal, ruko, hingga gedung komersial dengan material berkualitas.</p>
+            </div>
+            <div class="service-card">
+                <h3>Desain Interior</h3>
+                <p>Perancangan tata ruang yang fungsional, estetis, dan elegan. Mencakup pemilihan furnitur, pencahayaan, dan dekorasi.</p>
+            </div>
+            <div class="service-card">
+                <h3>Renovasi</h3>
+                <p>Perbaikan dan peremajaan bangunan lama menjadi baru kembali dengan konsep modern dan efisiensi biaya.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio section">
+        <section id="portfolio" class="portfolio section">
+    <div style="text-align:center;">
+        <h2 class="section-title">Proyek Unggulan</h2>
+    </div>
+    <div id="project-grid" class="portfolio-grid">
+        </div>
+</section>
+
+<section id="full-gallery" class="section">
+    <div style="text-align:center;">
+        <h2 class="section-title">Koleksi Galeri</h2>
+    </div>
+    <div id="gallery-grid" class="portfolio-grid">
+        </div>
+</section>
+    </section>
+
+    <footer id="contact" class="footer">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div class="contact-info">
+            <div>Email: kreasindomandiriutama.25@gmail.com</div>
+            <div>Telepon / WhatsApp: +62 823-4346-2021</div>
+            <div>Alamat: Jl. Kopo, jalan Sukaleueur, Bandung, Jawa Barat</div>
+        </div>
+        <p>&copy; 2025 CV Kreasindo Mandiri Utama. All Rights Reserved.</p>
+    </footer>
+<script>
+    // Data dummy awal
+    let imageDatabase = [
+        { url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800', isProject: true },
+        { url: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800', isProject: true }
+    ];
+
+    function renderGrids() {
+        const projectGrid = document.getElementById('project-grid');
+        const galleryGrid = document.getElementById('gallery-grid');
+        
+        // Bersihkan grid
+        projectGrid.innerHTML = '';
+        galleryGrid.innerHTML = '';
+
+        imageDatabase.forEach(item => {
+            // Template HTML untuk item
+            const itemHTML = `
+                <div class="portfolio-item">
+                    <img src="${item.url}" alt="Karya Kreasindo">
+                </div>
+            `;
+
+            // Masukkan ke Galeri Umum
+            galleryGrid.innerHTML += itemHTML;
+
+            // Jika dicentang sebagai Proyek, masukkan ke Grid Proyek
+            if (item.isProject) {
+                projectGrid.innerHTML += itemHTML;
+            }
+        });
+    }
+
+    function addToGallery() {
+        const url = document.getElementById('imgUrl').value;
+        const isProject = document.getElementById('showInProject').checked;
+
+        if (url === '') {
+            alert('Harap masukkan URL gambar!');
+            return;
+        }
+
+        // Tambah ke database lokal
+        imageDatabase.push({ url: url, isProject: isProject });
+        
+        // Reset form & Refresh tampilan
+        document.getElementById('imgUrl').value = '';
+        document.getElementById('showInProject').checked = false;
+        renderGrids();
+    }
+
+    // Jalankan render saat halaman pertama dimuat
+    renderGrids();
+</script>
+</body>
+</html>
